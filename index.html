@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Journey To The Sea - Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--deep-ocean:#1a5f7a;--ocean:#57c5b6;--light-ocean:#a1e3d8;--sand:#fdf6e3;--warm-sand:#fae1c6;--coral:#e88d67;--dark-text:#2d3436;--light-text:#636e72;--white:#ffffff;--shadow:rgba(0,0,0,0.08);}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(180deg,var(--sand) 0%,var(--warm-sand) 50%,var(--light-ocean) 100%);color:var(--dark-text);min-height:100vh;background-attachment:fixed;line-height:1.6;}
+.header{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px var(--shadow);padding:1rem 2rem;}
+.header-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.logo{text-align:center;}
+.logo h1{font-size:1.4rem;letter-spacing:4px;color:var(--deep-ocean);text-transform:uppercase;font-weight:700;}
+.logo p{font-size:0.65rem;letter-spacing:4px;color:var(--light-text);text-transform:uppercase;}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--dark-text);font-weight:500;font-size:0.85rem;transition:color 0.3s;cursor:pointer;padding:0.3rem 0;border-bottom:2px solid transparent;}
+.nav-links a:hover,.nav-links a.active{color:var(--coral);border-bottom-color:var(--coral);}
+.edit-toggle{background:var(--coral);color:white;border:none;padding:0.6rem 1.4rem;border-radius:25px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:all 0.3s;}
+.edit-toggle:hover{transform:scale(1.05);background:var(--deep-ocean);}
+.edit-toggle.active{background:var(--deep-ocean);}
+.download-btn{background:var(--deep-ocean);color:white;border:none;padding:0.6rem 1.4rem;border-radius:25px;cursor:pointer;font-weight:600;font-size:0.85rem;transition:all 0.3s;margin-left:0.5rem;}
+.download-btn:hover{transform:scale(1.05);background:var(--coral);}
+.section{display:none;max-width:1100px;margin:0 auto;padding:2rem;animation:fadeIn 0.4s ease;}
+.section.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.title-section{text-align:center;padding:3rem 1.5rem;background:linear-gradient(135deg,rgba(87,197,182,0.25) 0%,rgba(250,225,198,0.5) 100%);border-radius:24px;margin-bottom:2.5rem;border:1px solid rgba(255,255,255,0.6);}
+.title-section h2{font-size:2.2rem;color:var(--deep-ocean);letter-spacing:5px;margin-bottom:0.5rem;font-weight:700;}
+.title-section p{color:var(--light-text);font-style:italic;font-size:1rem;}
+.card{background:var(--white);border-radius:24px;padding:2.5rem;box-shadow:0 8px 40px var(--shadow);margin-bottom:2.5rem;border:1px solid rgba(255,255,255,0.8);}
+.card-title{font-size:1.6rem;color:var(--deep-ocean);margin-bottom:0.5rem;text-align:center;font-weight:700;letter-spacing:2px;}
+.card-subtitle{text-align:center;color:var(--light-text);font-style:italic;margin-bottom:2rem;font-size:0.9rem;}
+.about-container{display:grid;grid-template-columns:280px 1fr;gap:3rem;align-items:start;}
+.img-container{position:relative;border-radius:24px;overflow:hidden;background:var(--warm-sand);min-height:350px;}
+.img-container img{width:100%;height:100%;object-fit:cover;display:block;min-height:350px;}
+.img-container .placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--light-text);font-size:0.9rem;text-align:center;pointer-events:none;}
+.about-text{line-height:1.9;color:var(--light-text);font-size:1rem;}
+.about-text h3{color:var(--deep-ocean);margin-bottom:1rem;font-size:1.4rem;font-family:Georgia,serif;font-style:italic;}
+.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;}
+.explore-card{background:var(--white);border-radius:20px;padding:2rem 1.5rem;text-align:center;box-shadow:0 4px 24px var(--shadow);cursor:pointer;transition:all 0.3s;border:2px solid transparent;}
+.explore-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(0,0,0,0.12);border-color:var(--ocean);}
+.explore-card h3{color:var(--deep-ocean);margin-bottom:0.6rem;font-size:1.1rem;letter-spacing:1px;}
+.explore-card p{font-size:0.85rem;color:var(--light-text);line-height:1.5;}
+.divider{text-align:center;margin:2rem 0;color:var(--light-text);font-style:italic;display:flex;align-items:center;gap:1rem;justify-content:center;}
+.divider::before,.divider::after{content:'';height:1px;width:60px;background:var(--ocean);}
+.slider-wrapper{position:relative;padding:0 2.5rem;}
+.slider-track{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.slider-track::-webkit-scrollbar{display:none;}
+.slide{min-width:calc(33.333% - 1rem);background:var(--white);border-radius:20px;padding:1.5rem;box-shadow:0 4px 24px var(--shadow);flex-shrink:0;scroll-snap-align:start;}
+.slide .img-container{min-height:180px;margin-bottom:1rem;border-radius:16px;}
+.slide h4{color:var(--deep-ocean);margin-bottom:0.5rem;font-size:1.1rem;}
+.slide .years{display:inline-block;background:var(--light-ocean);color:var(--deep-ocean);padding:0.2rem 0.8rem;border-radius:12px;font-size:0.75rem;font-weight:600;margin-bottom:0.8rem;}
+.slide p{color:var(--light-text);font-size:0.9rem;line-height:1.6;}
+.slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:var(--deep-ocean);color:white;border:none;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.3rem;z-index:10;display:flex;align-items:center;justify-content:center;transition:background 0.3s;opacity:0.9;}
+.slider-btn:hover{background:var(--coral);opacity:1;}
+.slider-btn.prev{left:0;}
+.slider-btn.next{right:0;}
+.hobbies-list{display:flex;flex-direction:column;gap:1rem;}
+.hobby-item{background:linear-gradient(90deg,var(--sand) 0%,var(--white) 100%);padding:1.3rem;border-radius:14px;border-left:5px solid var(--coral);transition:transform 0.2s;}
+.hobby-item:hover{transform:translateX(5px);}
+.hobby-item h4{color:var(--deep-ocean);margin-bottom:0.4rem;font-size:1.1rem;}
+.hobby-item p{color:var(--light-text);font-size:0.9rem;line-height:1.5;}
+.collapsed .hobby-item:nth-child(n+6){display:none;}
+.toggle-btn{background:var(--ocean);color:white;border:none;padding:0.9rem 2.5rem;border-radius:30px;cursor:pointer;margin:1.5rem auto 0;display:block;font-weight:600;font-size:0.9rem;transition:background 0.3s;}
+.toggle-btn:hover{background:var(--deep-ocean);}
+.skill-bar{margin-bottom:1.8rem;}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:0.6rem;font-weight:600;color:var(--deep-ocean);}
+.skill-track{background:var(--warm-sand);border-radius:12px;height:14px;overflow:hidden;}
+.skill-fill{background:linear-gradient(90deg,var(--ocean),var(--deep-ocean));height:100%;border-radius:12px;transition:width 0.8s ease;width:0%;}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.photo-slot{aspect-ratio:1;background:var(--warm-sand);border-radius:16px;overflow:hidden;position:relative;border:2px dashed var(--ocean);transition:all 0.3s;}
+.photo-slot:hover{border-color:var(--coral);transform:scale(1.02);}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-slot .placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--light-text);font-size:0.8rem;text-align:center;pointer-events:none;}
+.video-carousel{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1rem 0;}
+.video-slot{min-width:320px;height:220px;background:var(--dark-text);border-radius:20px;overflow:hidden;scroll-snap-align:start;position:relative;border:2px dashed var(--coral);flex-shrink:0;}
+.video-slot iframe{width:100%;height:100%;border:none;display:block;}
+.video-slot .placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,0.7);font-size:0.9rem;text-align:center;pointer-events:none;}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;}
+.contact-card{background:var(--white);border-radius:24px;padding:2.5rem 1.5rem;text-align:center;box-shadow:0 8px 40px var(--shadow);border-top:5px solid var(--coral);transition:transform 0.3s;}
+.contact-card:hover{transform:translateY(-8px);}
+.contact-card h3{color:var(--deep-ocean);margin-bottom:1.2rem;font-size:1rem;text-transform:uppercase;letter-spacing:2px;font-weight:700;}
+.contact-card p{color:var(--light-text);line-height:1.7;font-size:0.9rem;}
+.footer{text-align:center;padding:2.5rem 2rem;background:rgba(255,255,255,0.85);margin-top:4rem;color:var(--light-text);font-size:0.85rem;border-top:1px solid rgba(0,0,0,0.05);}
+.bottom-nav{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);padding:0.9rem 2.5rem;border-radius:50px;box-shadow:0 8px 40px rgba(0,0,0,0.18);display:flex;gap:2rem;z-index:99;border:1px solid rgba(255,255,255,0.6);}
+.bottom-nav a{color:var(--light-text);text-decoration:none;font-size:0.8rem;font-weight:600;transition:all 0.3s;cursor:pointer;letter-spacing:1px;text-transform:uppercase;}
+.bottom-nav a:hover,.bottom-nav a.active{color:var(--coral);}
+.edit-only{display:none !important;}
+.editing .edit-only{display:block !important;}
+.editing [contenteditable="true"]:not(input):not(textarea){outline:2px dashed var(--coral);background:rgba(232,141,103,0.08);border-radius:6px;padding:2px 6px;cursor:text;}
+.edit-hint{background:var(--deep-ocean);color:white;text-align:center;padding:0.6rem;font-size:0.85rem;border-radius:12px;margin-bottom:1.5rem;display:none;}
+.editing .edit-hint{display:block;}
+input[type="text"].edit-only,textarea.edit-only{margin-top:0.8rem;width:100%;padding:0.6rem;border:2px solid var(--ocean);border-radius:10px;font-family:inherit;font-size:0.85rem;}
+.url-hint{font-size:0.75rem;color:var(--coral);margin-top:0.3rem;font-style:italic;}
+@media (max-width:900px){.about-container{grid-template-columns:1fr;}.photo-grid{grid-template-columns:repeat(2,1fr);}.contact-grid{grid-template-columns:repeat(2,1fr);}.slide{min-width:calc(50% - 0.75rem);}.nav-links{display:none;}.title-section h2{font-size:1.6rem;}.bottom-nav{gap:1.2rem;padding:0.7rem 1.5rem;}}
+@media (max-width:600px){.photo-grid{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr;}.slide{min-width:100%;}.video-slot{min-width:280px;height:190px;}.header-content{flex-direction:column;}}
+.slide-img{min-height:160px;background:linear-gradient(135deg,var(--warm-sand)0%,var(--light-ocean)100%);border:2px dashed var(--ocean);display:flex;align-items:center;justify-content:center;}
+.photo-bg{background:linear-gradient(135deg,var(--warm-sand)0%,var(--light-ocean)100%);display:flex;align-items:center;justify-content:center;}
+.maker-photo{position:relative;background:linear-gradient(135deg,var(--warm-sand)0%,var(--light-ocean)100%);border:3px dashed var(--ocean);display:flex;align-items:center;justify-content:center;}
+.skill-num{width:60px;margin-left:8px;}
+</style>
+</head>
+<body class="">
+<header class="header">
+<div class="header-content">
+<div class="logo">
+<h1 data-key="site-title">Journey TO THE SEA</h1>
+<p data-key="site-subtitle">INFORMATION TECHNOLOGY</p>
+</div>
+<nav>
+<ul class="nav-links">
+<li><a onclick="showSection('home')" class="nav-link">Home</a></li>
+<li><a onclick="showSection('maker')" class="nav-link">Who is the Maker</a></li>
+<li><a onclick="showSection('education')" class="nav-link">Education</a></li>
+<li><a onclick="showSection('gallery')" class="nav-link active">Gallery</a></li>
+<li><a onclick="showSection('contact')" class="nav-link">Contact</a></li>
+</ul>
+</nav>
+<div>
+
+
+</div>
+</div>
+</header>
+
+<section id="home" class="section">
+<div class="title-section">
+<h2 data-key="home-title">| HOMEPAGE |</h2>
+<p data-key="home-subtitle">Welcome to THE SEA</p>
+</div>
+<div class="card">
+<div class="about-container">
+<div>
+<div class="img-container maker-photo">
+<img id="img-maker-photo" data-src="maker-photo" src="https://i.imgur.com/jGz711R.png" alt="Maker Photo" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-maker-photo" style="display: none;">Paste image URL below</p>
+
+
+</div>
+</div>
+<div class="about-text">
+<h3 data-key="about-heading">About THE SEA</h3>
+<p data-key="about-text">Welcome to my personal portfolio. This website serves as a digital collection of my journey, skills, and memories throughout my academic and personal life. Here you will find information about who I am, my educational background, a gallery of cherished moments, and ways to get in touch with me. Feel free to explore each section and learn more about the maker behind this site.</p>
+</div>
+</div>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="explore-title">EXPLORE THE MAKER'S WORLD</h3>
+<p class="card-subtitle" data-key="explore-subtitle">Choose the Content of your Liking</p>
+<div class="explore-grid">
+<div class="explore-card active" onclick="showSection('maker')"><h3>Who is the Maker</h3><p>Learn about my personal background, family, and hobbies</p></div>
+<div class="explore-card active" onclick="showSection('education')"><h3>Educational Background</h3><p>View my academic journey and current IT skills</p></div>
+<div class="explore-card active" onclick="showSection('gallery')"><h3>Gallery</h3><p>Browse through photos and videos of memories</p></div>
+<div class="explore-card active" onclick="showSection('contact')"><h3>Contact</h3><p>Find all ways to reach me for personal meetings</p></div>
+</div>
+<div class="divider">or</div>
+<p style="text-align:center; color:var(--light-text); font-style:italic; font-size:0.9rem;">Navigate using the interface below</p>
+</div>
+</section>
+
+<section id="maker" class="section">
+<div class="title-section">
+<h2 data-key="maker-title">| WHO IS THE MAKER |</h2>
+<p data-key="maker-subtitle">Get to know the person "Deep Blue Sea" </p>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="personal-title">Personal Information &amp; Family Background</h3>
+<p class="card-subtitle" data-key="personal-subtitle">A glimpse into my life and roots</p>
+<div class="slider-wrapper">
+<button class="slider-btn prev" onclick="scrollSlider('maker', -1)">‹</button>
+<div class="slider-track" id="maker-slider">
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-slide-1" data-src="slide-1" src="https://i.imgur.com/PhEetBc.jpeg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-slide-1" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="slide1-title">About Me</h4>
+<p data-key="slide1-text"><span style="color: rgb(44, 62, 80); font-family: Poppins, sans-serif; font-size: 16px; background-color: rgb(255, 255, 255);">'m a learning driven student of Colegio De San Juan De Letran,</span><div style="background-color: rgb(255, 255, 255);"><span style="color: rgb(44, 62, 80); font-family: Poppins, sans-serif; font-size: 16px;">&nbsp;an athlete that balances training and education,</span><div><span style="color: rgb(44, 62, 80); font-family: Poppins, sans-serif; font-size: 16px;">I may not be the clever and the smartest in class yet I'm a progressive and creative person.</span></div></div></p><div style="background-color: rgb(255, 255, 255);"><span style="color: rgb(44, 62, 80); font-family: Poppins, sans-serif; font-size: 16px;">&nbsp;an athlete that balances training and education,</span><div><span style="color: rgb(44, 62, 80); font-family: Poppins, sans-serif; font-size: 16px;">I may not be the clever and the smartest in class yet I'm a progressive and creative person.</span></div></div><p></p>
+</div>
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-slide-2" data-src="slide-2" src="https://i.imgur.com/kOUmVrw.jpeg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-slide-2" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="slide2-title">My Parents</h4><h4 data-key="slide2-title" style="color: rgb(26, 95, 122);">My Parents</h4>
+<p data-key="slide2-text"><span style="background-color: rgb(255, 255, 255);">Supportive and taught me patience and also...Love of course</span></p>
+</div>
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-slide-3" data-src="slide-3" src="https://i.imgur.com/IzR8VhM.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-slide-3" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="slide3-title"><span style="font-size: 1.1rem;">My Sister</span></h4>
+<p data-key="slide3-text"><span style="background-color: rgb(255, 255, 255);">My Guide, my mentor, food trip tandem, and mean sister that i love the most</span></p>
+</div>
+</div>
+<button class="slider-btn next" onclick="scrollSlider('maker', 1)">›</button>
+</div>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="hobbies-title">Hobbies &amp; Interests</h3>
+<p class="card-subtitle" data-key="hobbies-subtitle">Things I enjoy during my free time</p>
+
+<div class="hobbies-list" id="hobbiesList">
+<div class="hobby-item"><h4 data-key="hobby-1-title">Taekwondo</h4><h4 data-key="hobby-1-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Taekwondo</h4><p data-key="hobby-1-desc">I've been learning since i was 8</p></div>
+<div class="hobby-item"><h4 data-key="hobby-2-title">Beatboxing</h4><h4 data-key="hobby-2-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Beatboxing</h4><p data-key="hobby-2-desc">A skill that i learned during pandemic</p></div>
+<div class="hobby-item"><h4 data-key="hobby-3-title">Therapy places</h4><h4 data-key="hobby-3-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Therapy places</h4><p data-key="hobby-3-desc">I tend to go to quiet places just to relax my mind</p></div>
+<div class="hobby-item"><h4 data-key="hobby-4-title">Story writing</h4><h4 data-key="hobby-4-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Story writing</h4><p data-key="hobby-4-desc">I used to write stories as a kid I wonder how I'll do now</p></div>
+<div class="hobby-item"><h4 data-key="hobby-5-title">Listening to Music</h4><p data-key="hobby-5-desc">Music helps me focus while studying and unwind after a long day. I enjoy various genres depending on my mood.</p></div>
+<div class="hobby-item"><h4 data-key="hobby-6-title">Traveling</h4><p data-key="hobby-6-desc">Exploring new places and experiencing different cultures broadens my perspective and creates lasting memories.</p></div>
+<div class="hobby-item"><h4 data-key="hobby-7-title">Swimming</h4><p data-key="hobby-7-desc">I like to go on outings with my family</p></div>
+<div class="hobby-item"><h4 data-key="hobby-8-title">Gaming</h4><h4 data-key="hobby-9-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;"><h4 data-key="hobby-10-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;"><h4 data-key="hobby-8-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Gaming</h4></h4></h4><p data-key="hobby-8-desc">Of course with my sister</p></div>
+<div class="hobby-item"><h4 data-key="hobby-9-title"></h4><h4 data-key="hobby-10-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Hanging out</h4><p data-key="hobby-9-desc">A coffee date would be nice</p></div>
+<div class="hobby-item"><h4 data-key="hobby-10-title"></h4><h4 data-key="hobby-8-title" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Gaming</h4><p data-key="hobby-10-desc">Video games are a fun way to bond with friends and improve my strategic thinking and reflexes.</p></div>
+</div>
+<button class="toggle-btn" id="hobbiesToggle" onclick="toggleHobbies()">Show Less</button>
+</div>
+</section>
+
+<section id="education" class="section">
+<div class="title-section">
+<h2 data-key="edu-title">| BACKGROUND |</h2>
+<p data-key="edu-subtitle">The Educational Background of the Maker</p>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="edu-card-title">Education</h3>
+<p class="card-subtitle" data-key="edu-card-subtitle">The Maker's Degree of Knowledge</p>
+<div class="slider-wrapper">
+<button class="slider-btn prev" onclick="scrollSlider('education', -1)">‹</button>
+<div class="slider-track" id="education-slider">
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-school-1" data-src="school-1" src="https://i.imgur.com/tdRVcjc.png" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-school-1" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="school-1-name">College</h4><h4 data-key="school-1-name" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">College</h4>
+<span class="years" data-key="school-1-years">Colegio De San Juan De Letran</span>
+<p data-key="school-1-desc">Bachelor of Science in Information technology</p>
+</div>
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-school-2" data-src="school-2" src="https://i.imgur.com/WIfobuu.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-school-2" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="school-2-name">Sports Track</h4><h4 data-key="school-2-name" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">Sports Track</h4>
+<span class="years" data-key="school-2-years">Zambales National High School</span>
+<p data-key="school-2-desc">Senior High (11-12)</p>
+</div>
+<div class="slide">
+<div class="img-container slide-img">
+<img id="img-school-3" data-src="school-3" src="https://i.imgur.com/9kUgL2t.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-school-3" style="display: none;">Paste URL</p>
+
+</div>
+<h4 data-key="school-3-name">References</h4><h4 data-key="school-3-name" style="color: rgb(26, 95, 122); outline: rgb(232, 141, 103) dashed 1.6px;">References</h4>
+<span class="years" data-key="school-3-years">Sir Winchell B.&nbsp; Palomeno<br>MIT Director, Information Technology Services Department</span>
+<p data-key="school-3-desc">winchell.palomeno@letran.edu.ph</p>
+</div>
+</div>
+<button class="slider-btn next" onclick="scrollSlider('education', 1)">›</button>
+</div>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="skills-title">I.T. Skills</h3>
+<p class="card-subtitle" data-key="skills-subtitle">How good is the Maker?</p>
+
+<div class="skill-bar">
+<div class="skill-header"><span data-key="skill-1-name">Programming</span><span><span data-key="skill-1-pct-text">75</span>%</span></div>
+<div class="skill-track"><div class="skill-fill" data-skill-fill="skill-1" style="width:75%"></div></div>
+</div>
+<div class="skill-bar">
+<div class="skill-header"><span data-key="skill-2-name">Designing</span><span><span data-key="skill-2-pct-text">60</span>%</span></div>
+<div class="skill-track"><div class="skill-fill" data-skill-fill="skill-2" style="width:60%"></div></div>
+</div>
+<div class="skill-bar">
+<div class="skill-header"><span data-key="skill-3-name">Video Editing</span><span><span data-key="skill-3-pct-text">80</span>%</span></div>
+<div class="skill-track"><div class="skill-fill" data-skill-fill="skill-3" style="width:80%"></div></div>
+</div>
+<div class="skill-bar">
+<div class="skill-header"><span data-key="skill-4-name">Debugging</span><span><span data-key="skill-4-pct-text">70</span>%</span></div>
+<div class="skill-track"><div class="skill-fill" data-skill-fill="skill-4" style="width:70%"></div></div>
+</div>
+</div>
+</section>
+
+<section id="gallery" class="section active">
+<div class="title-section">
+<h2 data-key="gallery-title">| GALLERY |</h2>
+<p data-key="gallery-subtitle">The Maker's Gallery of Memories</p>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="photo-title">FAMILY PHOTO GALLERY</h3>
+<p class="card-subtitle" data-key="photo-subtitle">The Maker's Family &amp; Friends</p>
+
+<div class="photo-grid" id="photoGrid">
+<div class="photo-slot photo-bg">
+<img id="img-gallery-1" data-src="gallery-1" src="https://i.imgur.com/ZRi6sCG.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-1" style="display: none;">Photo 1</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-2" data-src="gallery-2" src="https://i.imgur.com/E15q541.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-2" style="display: none;">Photo 2</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-3" data-src="gallery-3" src="https://i.imgur.com/EDEstyi.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-3" style="display: none;">Photo 3</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-4" data-src="gallery-4" src="https://i.imgur.com/XSp8Bmu.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-4" style="display: none;">Photo 4</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-5" data-src="gallery-5" src="https://i.imgur.com/zkODdbW.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-5" style="display: none;">Photo 5</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-6" data-src="gallery-6" src="https://i.imgur.com/a660DZb.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-6" style="display: none;">Photo 6</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-7" data-src="gallery-7" src="https://i.imgur.com/7lANe50.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-7" style="display: none;">Photo 7</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-8" data-src="gallery-8" src="https://i.imgur.com/EOTNJez.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-8" style="display: none;">Photo 8</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-9" data-src="gallery-9" src="https://i.imgur.com/grPdHtq.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-9" style="display: none;">Photo 9</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-10" data-src="gallery-10" src="https://i.imgur.com/LZJBrFF.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-10" style="display: none;">Photo 10</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-11" data-src="gallery-11" src="https://i.imgur.com/Bm6yv72.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-11" style="display: none;">Photo 11</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-12" data-src="gallery-12" src="https://i.imgur.com/SdXNJCa.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-12" style="display: none;">Photo 12</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-13" data-src="gallery-13" src="https://i.imgur.com/IyArM4r.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-13" style="display: none;">Photo 13</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-14" data-src="gallery-14" src="https://i.imgur.com/HYXeOCq.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-14" style="display: none;">Photo 14</p>
+
+</div>
+<div class="photo-slot photo-bg">
+<img id="img-gallery-15" data-src="gallery-15" src="https://i.imgur.com/yP0n8Hb.jpg" alt="" style="display: block; position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: cover;">
+<p class="placeholder" id="ph-gallery-15" style="display: none;">Photo 15</p>
+
+</div>
+</div>
+</div>
+<div class="card">
+<h3 class="card-title" data-key="video-title">VIDEO GALLERY</h3>
+<p class="card-subtitle" data-key="video-subtitle">The Maker's Favorite Music Videos</p>
+
+<div class="video-carousel">
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-1" style="display: none;">Video 1</div>
+<div id="container-video-1" class="vid-cont"><video src="https://i.imgur.com/Ptrf02M.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-2" style="display: none;">Video 2</div>
+<div id="container-video-2" class="vid-cont"><video src="https://i.imgur.com/JgekPvt.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-3" style="display: none;">Video 3</div>
+<div id="container-video-3" class="vid-cont"><video src="https://i.imgur.com/v0IUDxX.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-4" style="display: none;">Video 4</div>
+<div id="container-video-4" class="vid-cont"><video src="https://i.imgur.com/LcrVApc.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-5" style="display: none;">Video 5</div>
+<div id="container-video-5" class="vid-cont"><video src="https://i.imgur.com/x7WWCKW.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+<div class="video-slot">
+<div class="placeholder vid-ph" id="ph-video-6" style="display: none;">Video 6</div>
+<div id="container-video-6" class="vid-cont"><video src="https://i.imgur.com/1vamHfM.mp4" controls="" style="width:100%;height:100%;object-fit:cover;"></video></div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="section">
+<div class="title-section">
+<h2 data-key="contact-title">| CONTACT |</h2>
+<p data-key="contact-subtitle">Wanna make contact with the Maker</p>
+</div>
+<div class="card" style="border:none; box-shadow:none; background:transparent;">
+<div class="contact-grid">
+<div class="contact-card"><h3 data-key="contact-1-title">Address</h3><p data-key="contact-1-text"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">Letran Building, Muralla St.</span><br style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px;"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">Intramuros, Manila</span></p></div>
+<div class="contact-card"><h3 data-key="contact-2-title">Contact Number</h3><p data-key="contact-2-text"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">+63 954 466 2955</span></p></div>
+<div class="contact-card"><h3 data-key="contact-3-title">E-Mail</h3><p data-key="contact-3-text"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">dylanmiguel.ducay@letran.edu.ph</span></p></div>
+<div class="contact-card"><h3 data-key="contact-4-title">Socials</h3><p data-key="contact-4-text"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">Facebook: Dylan Ducay</span><br style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px;"><span style="color: rgb(93, 109, 126); font-family: Poppins, sans-serif; font-size: 13.6px; background-color: rgba(46, 139, 139, 0.05);">Instagram: @dymigduc</span></p></div>
+</div>
+</div>
+</section>
+
+<footer class="footer"><p data-key="footer-text">Journey To The Sea. All rights reserved.</p></footer>
+
+<div class="bottom-nav">
+<a onclick="showSection('home')" class="bnav-link">Home</a>
+<a onclick="showSection('maker')" class="bnav-link">Maker</a>
+<a onclick="showSection('education')" class="bnav-link">Education</a>
+<a onclick="showSection('gallery')" class="bnav-link active">Gallery</a>
+<a onclick="showSection('contact')" class="bnav-link">Contact</a>
+</div>
+
+<script>
+let isEditing = false;
+
+function toggleEdit(){
+    isEditing = !isEditing;
+    document.body.classList.toggle('editing', isEditing);
+    const btn = document.getElementById('editBtn');
+    btn.textContent = isEditing ? 'Done Editing' : 'Edit Mode';
+    btn.classList.toggle('active', isEditing);
+    document.querySelectorAll('[data-key]').forEach(el => {
+        if(el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA'){
+            el.contentEditable = isEditing;
+        }
+    });
+    if(!isEditing){
+        localStorage.setItem('portfolio_data', JSON.stringify(getCurrentData()));
+        alert('Edits saved in browser! Click "Download for GitHub" to make them permanent for everyone.');
+    }
+}
+
+function showSection(sectionId){
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    document.querySelectorAll('.nav-link,.bnav-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll(`[onclick="showSection('${sectionId}')"]`).forEach(l => l.classList.add('active'));
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function scrollSlider(section, direction){
+    const track = document.getElementById(section + '-slider');
+    if(!track) return;
+    const slide = track.querySelector('.slide');
+    if(!slide) return;
+    const gap = 24;
+    const scrollAmount = slide.offsetWidth + gap;
+    track.scrollBy({left: direction * scrollAmount, behavior:'smooth'});
+}
+
+function toggleHobbies(){
+    const list = document.getElementById('hobbiesList');
+    const btn = document.getElementById('hobbiesToggle');
+    const isCollapsed = list.classList.toggle('collapsed');
+    btn.textContent = isCollapsed ? 'Show More' : 'Show Less';
+}
+
+function updateSkill(input){
+    let val = parseInt(input.value) || 0;
+    if(val < 0) val = 0;
+    if(val > 100) val = 100;
+    input.value = val;
+    const key = input.dataset.key.replace('-pct','');
+    const fill = document.querySelector(`[data-skill-fill="${key}"]`);
+    if(fill) fill.style.width = val + '%';
+    const text = document.querySelector(`[data-key="${input.dataset.key}-text"]`);
+    if(text) text.textContent = val;
+}
+
+function previewImage(url, id){
+    const img = document.getElementById('img-' + id);
+    const ph = document.getElementById('ph-' + id);
+    if(url && url.trim()){
+        img.src = url.trim();
+        img.style.display = 'block';
+        if(ph) ph.style.display = 'none';
+    } else {
+        img.src = '';
+        img.style.display = 'none';
+        if(ph) ph.style.display = 'block';
+    }
+}
+
+function previewVideo(url, id){
+    const container = document.getElementById('container-' + id);
+    const ph = document.getElementById('ph-' + id);
+    container.innerHTML = '';
+    if(!url || !url.trim()){
+        if(ph) ph.style.display = 'block';
+        return;
+    }
+    if(ph) ph.style.display = 'none';
+    const u = url.trim();
+    let embedUrl = '';
+    let isDirect = false;
+
+    if(u.includes('youtu.be/')){
+        embedUrl = 'https://www.youtube.com/embed/' + u.split('youtu.be/')[1].split('?')[0];
+    } else if(u.includes('watch?v=')){
+        embedUrl = 'https://www.youtube.com/embed/' + u.split('watch?v=')[1].split('&')[0];
+    } else if(u.includes('youtube.com/embed/')){
+        embedUrl = u;
+    } else if(u.includes('vimeo.com')){
+        embedUrl = 'https://player.vimeo.com/video/' + u.split('vimeo.com/')[1].split('?')[0].replace('/', '');
+    } else if(u.includes('drive.google.com/file/d/')){
+        embedUrl = 'https://drive.google.com/file/d/' + u.split('/d/')[1].split('/')[0] + '/preview';
+    } else if(u.includes('dailymotion.com/video/')){
+        embedUrl = 'https://www.dailymotion.com/embed/video/' + u.split('video/')[1].split('?')[0];
+    } else if(u.includes('dai.ly/')){
+        embedUrl = 'https://www.dailymotion.com/embed/video/' + u.split('dai.ly/')[1].split('?')[0];
+    } else if(u.endsWith('.mp4') || u.endsWith('.webm') || u.endsWith('.ogg') || u.endsWith('.mov')){
+        isDirect = true;
+    }
+
+    if(isDirect){
+        const video = document.createElement('video');
+        video.src = u;
+        video.controls = true;
+        video.style.width = '100%';
+        video.style.height = '100%';
+        video.style.objectFit = 'cover';
+        container.appendChild(video);
+    } else if(embedUrl){
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.allowFullscreen = true;
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = 'none';
+        container.appendChild(iframe);
+    }
+}
+
+function getCurrentData(){
+    const data = {};
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'){
+            data[key] = el.value;
+        } else {
+            data[key] = el.innerHTML;
+        }
+    });
+    return data;
+}
+
+function downloadForGitHub(){
+    const data = getCurrentData();
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    iframe.contentDocument.open();
+    iframe.contentDocument.write(document.documentElement.outerHTML);
+    iframe.contentDocument.close();
+
+    const d = iframe.contentDocument;
+
+    d.querySelectorAll('.edit-only').forEach(el => el.remove());
+    d.querySelectorAll('.edit-hint').forEach(el => el.remove());
+    d.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+    d.body.classList.remove('editing');
+
+    d.querySelectorAll('img[data-src]').forEach(img => {
+        const id = img.getAttribute('data-src');
+        const url = data['url-' + id];
+        if(url){
+            img.src = url;
+            img.style.display = 'block';
+            img.style.position = 'absolute';
+            img.style.top = '0';
+            img.style.left = '0';
+            img.style.width = '100%';
+            img.style.height = '100%';
+            img.style.objectFit = 'cover';
+        }
+    });
+
+    d.querySelectorAll('.placeholder').forEach(ph => {
+        const parent = ph.closest('.img-container, .photo-slot, .slide-img, .maker-photo');
+        if(parent){
+            const img = parent.querySelector('img');
+            if(img && img.src && img.src !== '' && img.style.display !== 'none'){
+                ph.style.display = 'none';
+            }
+        }
+    });
+
+    for(let i = 1; i <= 6; i++){
+        const url = data['video-url-' + i];
+        const container = d.getElementById('container-video-' + i);
+        const ph = d.getElementById('ph-video-' + i);
+        if(!container) continue;
+        container.innerHTML = '';
+        if(!url || !url.trim()){
+            if(ph) ph.style.display = 'block';
+            continue;
+        }
+        if(ph) ph.style.display = 'none';
+
+        const u = url.trim();
+        let embedUrl = '';
+        let isDirect = false;
+
+        if(u.includes('youtu.be/')){
+            embedUrl = 'https://www.youtube.com/embed/' + u.split('youtu.be/')[1].split('?')[0];
+        } else if(u.includes('watch?v=')){
+            embedUrl = 'https://www.youtube.com/embed/' + u.split('watch?v=')[1].split('&')[0];
+        } else if(u.includes('youtube.com/embed/')){
+            embedUrl = u;
+        } else if(u.includes('vimeo.com')){
+            embedUrl = 'https://player.vimeo.com/video/' + u.split('vimeo.com/')[1].split('?')[0].replace('/', '');
+        } else if(u.includes('drive.google.com/file/d/')){
+            embedUrl = 'https://drive.google.com/file/d/' + u.split('/d/')[1].split('/')[0] + '/preview';
+        } else if(u.includes('dailymotion.com/video/')){
+            embedUrl = 'https://www.dailymotion.com/embed/video/' + u.split('video/')[1].split('?')[0];
+        } else if(u.includes('dai.ly/')){
+            embedUrl = 'https://www.dailymotion.com/embed/video/' + u.split('dai.ly/')[1].split('?')[0];
+        } else if(u.endsWith('.mp4') || u.endsWith('.webm') || u.endsWith('.ogg') || u.endsWith('.mov')){
+            isDirect = true;
+        }
+
+        if(isDirect){
+            container.innerHTML = '<video src="' + u + '" controls style="width:100%;height:100%;object-fit:cover;"></video>';
+        } else if(embedUrl){
+            container.innerHTML = '<iframe src="' + embedUrl + '" allowfullscreen style="width:100%;height:100%;border:none;"></iframe>';
+        }
+    }
+
+    const editBtn = d.getElementById('editBtn');
+    const downloadBtn = d.getElementById('downloadBtn');
+    if(editBtn) editBtn.remove();
+    if(downloadBtn) downloadBtn.remove();
+
+    const cleanHtml = '<!DOCTYPE html>\n' + d.documentElement.outerHTML;
+    document.body.removeChild(iframe);
+
+    const blob = new Blob([cleanHtml], {type: 'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    alert('Downloaded! Now upload this index.html to your GitHub repo.');
+}
+
+function init(){
+    const saved = localStorage.getItem('portfolio_data');
+    if(saved){
+        const data = JSON.parse(saved);
+        Object.keys(data).forEach(key => {
+            const el = document.querySelector(`[data-key="${key}"]`);
+            if(el){
+                if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'){
+                    el.value = data[key];
+                    if(key.startsWith('url-')) previewImage(data[key], key.replace('url-',''));
+                    if(key.startsWith('video-url-')) previewVideo(data[key], key.replace('video-url-',''));
+                    if(key.startsWith('skill-') && key.endsWith('-pct')) updateSkill(el);
+                } else {
+                    el.innerHTML = data[key];
+                }
+            }
+        });
+    }
+    document.getElementById('hobbiesList').classList.add('collapsed');
+}
+
+setInterval(() => {
+    if(isEditing){
+        localStorage.setItem('portfolio_data', JSON.stringify(getCurrentData()));
+    }
+}, 3000);
+
+init();
+</script>
+
+<iframe style="display: none;"></iframe></body></html>
